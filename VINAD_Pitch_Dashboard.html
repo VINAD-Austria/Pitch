@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VINAD · Investor Pitch · May 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --red:#DC343B;--orange:#FFA000;--green:#177245;--blue:#006DB0;
+  --onyx:#444444;--black:#1A1A1A;--white:#ffffff;
+  --gray1:#F5F5F5;--gray2:#E8E8E8;--gray3:#BBBBBB;--gray4:#777777;--gray5:#333333;
+  --fs-xs:11px;--fs-sm:12px;--fs-base:13px;--fs-md:14px;--fs-lg:16px;--fs-xl:20px;--fs-2xl:26px;--fs-3xl:34px;
+  --r:8px;--r-lg:12px;
+}
+html,body{height:100%;background:#fff;font-family:'Figtree',sans-serif;color:var(--black);-webkit-font-smoothing:antialiased}
+body{display:flex;flex-direction:column;height:100vh;overflow:hidden}
+
+/* ── NAV ── */
+nav{
+  flex:0 0 auto;
+  background:#fff;
+  border-bottom:1.5px solid var(--gray2);
+  overflow-x:auto;
+  white-space:nowrap;
+  scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;
+  position:relative;
+  z-index:10;
+}
+nav::-webkit-scrollbar{display:none}
+.nav-inner{display:inline-flex;padding:0 12px;gap:2px;min-width:100%}
+.tab-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:10px 14px;
+  font-family:'Figtree',sans-serif;font-size:var(--fs-sm);font-weight:500;
+  color:var(--gray4);background:none;border:none;cursor:pointer;
+  border-bottom:2px solid transparent;
+  transition:color .15s,border-color .15s;
+  white-space:nowrap;
+  margin-bottom:-1.5px;
+}
+.tab-btn .num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:18px;height:18px;border-radius:50%;
+  background:var(--gray2);color:var(--gray4);
+  font-size:10px;font-weight:700;
+  transition:background .15s,color .15s;
+}
+.tab-btn:hover{color:var(--black)}
+.tab-btn.active{color:var(--black);border-bottom-color:var(--red)}
+.tab-btn.active .num{background:var(--red);color:#fff}
+
+/* ── CONTENT AREA ── */
+main{flex:1 1 0;overflow:hidden;position:relative}
+.panel{display:none;height:100%;padding:20px 24px;overflow:hidden}
+.panel.active{display:flex;flex-direction:column}
+
+/* ── SHARED ── */
+.panel-title{font-size:var(--fs-xl);font-weight:800;color:var(--black);margin-bottom:2px;letter-spacing:-.3px}
+.panel-sub{font-size:var(--fs-sm);color:var(--gray4);margin-bottom:14px;font-style:italic}
+.accent-bar{height:3px;border-radius:2px;width:36px;margin-bottom:12px}
+
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px;flex:1 1 0;min-height:0}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;flex:1 1 0;min-height:0}
+.grid-4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:12px;flex:1 1 0;min-height:0}
+.grid-auto{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+
+.card{background:#fff;border:1px solid var(--gray2);border-radius:var(--r-lg);padding:14px 16px;overflow:hidden}
+.card-sm{background:#fff;border:1px solid var(--gray2);border-radius:var(--r);padding:10px 12px;overflow:hidden}
+.card-fill{background:var(--gray1);border-radius:var(--r);padding:10px 12px}
+.card-accent{border-left:3px solid var(--red);border-radius:0 var(--r) var(--r) 0;padding:10px 12px;background:#fff;border-top:1px solid var(--gray2);border-right:1px solid var(--gray2);border-bottom:1px solid var(--gray2)}
+
+.label{font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--gray4);margin-bottom:4px}
+.big-num{font-size:var(--fs-2xl);font-weight:800;color:var(--black);line-height:1}
+.med-num{font-size:var(--fs-xl);font-weight:700;color:var(--black);line-height:1.1}
+.body-text{font-size:var(--fs-base);color:var(--onyx);line-height:1.5}
+.small-text{font-size:var(--fs-sm);color:var(--gray4);line-height:1.4}
+.tiny-text{font-size:var(--fs-xs);color:var(--gray3);line-height:1.4}
+
+.badge{display:inline-block;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase}
+.badge-green{background:#e6f4ee;color:#0d5c34}
+.badge-orange{background:#fff3e0;color:#e65100}
+.badge-blue{background:#e3f2fd;color:#0d47a1}
+.badge-red{background:#fce8e9;color:#9c1b20}
+.badge-gray{background:var(--gray1);color:var(--gray4)}
+
+.stripe{display:flex;align-items:center;justify-content:space-between;padding:7px 10px;border-bottom:1px solid var(--gray2);font-size:var(--fs-sm)}
+.stripe:last-child{border-bottom:none}
+.stripe-key{color:var(--gray4);font-size:var(--fs-xs);font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+.stripe-val{color:var(--black);font-weight:600;font-size:var(--fs-base);text-align:right}
+
+.divider{height:1px;background:var(--gray2);margin:10px 0}
+.col-header{font-size:var(--fs-xs);font-weight:700;text-transform:uppercase;letter-spacing:.6px;padding:6px 10px;background:var(--black);color:#fff;border-radius:var(--r) var(--r) 0 0}
+
+/* ── STAT CARD ── */
+.stat-card{border-radius:var(--r-lg);padding:14px 16px;border-top:3px solid transparent}
+.stat-card.red{border-top-color:var(--red);background:#fdf4f4}
+.stat-card.orange{border-top-color:var(--orange);background:#fff8e1}
+.stat-card.green{border-top-color:var(--green);background:#f0f9f4}
+.stat-card.blue{border-top-color:var(--blue);background:#f0f6fc}
+
+/* ── TABLE ── */
+.data-table{width:100%;border-collapse:collapse;font-size:var(--fs-sm)}
+.data-table th{background:var(--black);color:#fff;padding:6px 10px;font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;text-align:left}
+.data-table th:not(:first-child){text-align:center}
+.data-table td{padding:6px 10px;border-bottom:1px solid var(--gray2);color:var(--black)}
+.data-table td:not(:first-child){text-align:center;font-weight:600}
+.data-table tr.total-row td{background:var(--gray1);font-weight:700;border-top:1.5px solid var(--onyx)}
+.data-table tr.ebit-row td{background:#fff8e1;font-weight:700}
+.data-table td.neg{color:#c0392b}
+.data-table td.pos{color:#177245}
+.data-table tr:hover:not(.total-row):not(.ebit-row) td{background:#fafafa}
+
+/* ── LOOP STEPS ── */
+.loop-step{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;position:relative}
+.loop-num{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;color:#fff;flex-shrink:0}
+.loop-arrow{position:absolute;right:-18px;top:10px;width:24px;text-align:center;font-size:18px;color:var(--gray3)}
+
+/* ── TEAM CARDS ── */
+.team-card{background:#fff;border:1px solid var(--gray2);border-radius:var(--r-lg);padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.avatar{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#fff;flex-shrink:0}
+.team-header{display:flex;align-items:center;gap:10px}
+
+/* ── COVER SPECIFIC ── */
+.hero-row{display:flex;gap:12px;margin-bottom:12px}
+.hero-stat{flex:1;border-radius:var(--r-lg);padding:14px;border-top:3px solid}
+.entry-option{flex:1;border:1px solid var(--gray2);border-radius:var(--r-lg);padding:12px 14px;background:#fff}
+
+/* ── VALUATION TABLE ── */
+.val-row{display:flex;align-items:stretch;gap:0;border:1px solid var(--gray2);border-radius:var(--r-lg);overflow:hidden;margin-bottom:8px}
+.val-label{flex:0 0 200px;padding:12px 14px;background:var(--gray1);font-size:var(--fs-sm);font-weight:600;color:var(--onyx);display:flex;flex-direction:column;justify-content:center;gap:2px}
+.val-value{flex:0 0 110px;padding:12px 14px;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;font-size:var(--fs-xl);font-weight:800;border-left:1px solid var(--gray2)}
+.val-note{flex:1;padding:12px 14px;font-size:var(--fs-xs);color:var(--gray4);display:flex;align-items:center;border-left:1px solid var(--gray2)}
+.highlight-box{background:var(--black);border-radius:var(--r-lg);padding:14px 18px;margin-top:10px}
+
+/* ── P&L CHART ── */
+.bar-wrap{display:flex;flex-direction:column;gap:4px;flex:1 1 0;min-height:0}
+.bar-row{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.bar-year{font-size:var(--fs-xs);font-weight:700;color:var(--gray4);width:30px;text-align:right;flex-shrink:0}
+.bar-track{flex:1;height:22px;background:var(--gray1);border-radius:4px;overflow:hidden;position:relative;display:flex}
+.bar-seg{height:100%;display:flex;align-items:center;padding:0 6px;font-size:10px;font-weight:700;color:#fff;min-width:0;transition:width .3s}
+.bar-total{font-size:var(--fs-xs);font-weight:700;color:var(--black);width:50px;text-align:right;flex-shrink:0}
+
+/* ── MARKET ── */
+.market-stat{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--gray2)}
+.market-stat:last-child{border-bottom:none}
+.market-k{font-size:var(--fs-md);font-weight:800;min-width:80px;color:var(--black)}
+.market-v{font-size:var(--fs-xs);color:var(--gray4);line-height:1.3}
+
+/* ── CONTACT ── */
+.contact-item{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-bottom:1px solid var(--gray2)}
+.contact-item:last-child{border-bottom:none}
+.contact-icon{width:32px;height:32px;border-radius:var(--r);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:15px}
+.contact-label{font-size:var(--fs-xs);font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--gray3)}
+.contact-val{font-size:var(--fs-base);font-weight:600;color:var(--black)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:768px){
+  .panel{padding:12px 14px}
+  .grid-2,.grid-3,.grid-4{grid-template-columns:1fr}
+  .hero-row{flex-direction:column}
+  .val-label{flex:0 0 120px;font-size:11px}
+  .val-value{flex:0 0 80px;font-size:16px}
+  .val-note{font-size:10px}
+  .tab-btn{padding:10px 10px;font-size:11px}
+  .panel-title{font-size:17px}
+  .grid-auto{grid-template-columns:1fr 1fr}
+  .team-header{flex-direction:column;align-items:flex-start}
+  .loop-step{flex-direction:row;text-align:left;align-items:flex-start}
+  .loop-arrow{display:none}
+}
+@media(max-width:480px){
+  .tab-btn .tab-label{display:none}
+  .tab-btn{padding:10px 8px}
+  .grid-auto{grid-template-columns:1fr}
+  .hero-stat .big-num{font-size:22px}
+  .val-row{flex-direction:column}
+  .val-label,.val-value,.val-note{flex:none;border-left:none;border-top:1px solid var(--gray2)}
+  .val-label{background:var(--gray1)}
+}
+</style>
+</head>
+<body>
+
+<nav aria-label="Slide navigation">
+  <div class="nav-inner">
+    <button class="tab-btn active" data-tab="s1"><span class="num">1</span><span class="tab-label">Cover</span></button>
+    <button class="tab-btn" data-tab="s2"><span class="num">2</span><span class="tab-label">Problem</span></button>
+    <button class="tab-btn" data-tab="s3"><span class="num">3</span><span class="tab-label">Solution</span></button>
+    <button class="tab-btn" data-tab="s4"><span class="num">4</span><span class="tab-label">Model</span></button>
+    <button class="tab-btn" data-tab="s5"><span class="num">5</span><span class="tab-label">Vitinor</span></button>
+    <button class="tab-btn" data-tab="s6"><span class="num">6</span><span class="tab-label">T1A</span></button>
+    <button class="tab-btn" data-tab="s7"><span class="num">7</span><span class="tab-label">Market</span></button>
+    <button class="tab-btn" data-tab="s8"><span class="num">8</span><span class="tab-label">Financials</span></button>
+    <button class="tab-btn" data-tab="s9"><span class="num">9</span><span class="tab-label">The Ask</span></button>
+    <button class="tab-btn" data-tab="s10"><span class="num">10</span><span class="tab-label">Traction</span></button>
+    <button class="tab-btn" data-tab="s11"><span class="num">11</span><span class="tab-label">Team</span></button>
+    <button class="tab-btn" data-tab="s12"><span class="num">12</span><span class="tab-label">Why Now</span></button>
+    <button class="tab-btn" data-tab="s13"><span class="num">13</span><span class="tab-label">Contact</span></button>
+  </div>
+</nav>
+
+<main>
+
+<!-- ═══════════════════════════════════════════ SLIDE 1 — COVER -->
+<div class="panel active" id="s1">
+  <div style="display:flex;align-items:baseline;gap:12px;margin-bottom:4px">
+    <div class="panel-title">Vital Ingredients &amp; Adventures GmbH</div>
+    <span class="badge badge-red">Confidential · May 2026</span>
+  </div>
+  <div class="panel-sub">An asset-light active lifestyle platform — exclusive premium products and adventure experiences across Europe, West Asia &amp; GCC.</div>
+
+  <div class="hero-row">
+    <div class="hero-stat" style="border-color:var(--red);background:#fdf4f4">
+      <div class="label">Seed raise</div>
+      <div class="big-num" style="color:var(--red)">€100,000</div>
+      <div class="small-text" style="margin-top:4px">10% equity · pre-money €1M</div>
+    </div>
+    <div class="hero-stat" style="border-color:var(--orange);background:#fff8e1">
+      <div class="label">Conservative exit</div>
+      <div class="big-num" style="color:var(--orange)">3.72×</div>
+      <div class="small-text" style="margin-top:4px">€372K on €100K · 6× EBIT multiple</div>
+    </div>
+    <div class="hero-stat" style="border-color:var(--green);background:#f0f9f4">
+      <div class="label">Exit value (conservative)</div>
+      <div class="big-num" style="color:var(--green)">€3.72M</div>
+      <div class="small-text" style="margin-top:4px">6× on 2029 EBIT of €620K</div>
+    </div>
+    <div class="hero-stat" style="border-color:var(--blue);background:#f0f6fc">
+      <div class="label">PV of earnings (WACC 10%)</div>
+      <div class="big-num" style="color:var(--blue)">€563K</div>
+      <div class="small-text" style="margin-top:4px">Conservative floor · no terminal value</div>
+    </div>
+  </div>
+
+  <div style="display:flex;gap:12px;flex:1 1 0;min-height:0">
+    <div class="card" style="flex:1;display:flex;flex-direction:column;gap:10px">
+      <div class="label">What is VINAD?</div>
+      <div class="body-text">Two compounding divisions — one trading, one experiential — serving the same performance-driven customer. Trading builds commercial relationships. Adventure builds trust.</div>
+      <div class="divider"></div>
+      <div style="display:flex;gap:10px;flex:1;min-height:0">
+        <div class="card-fill" style="flex:1">
+          <div class="label" style="color:var(--orange)">Division 1 · Vitinor</div>
+          <div style="font-size:var(--fs-base);font-weight:700;margin-bottom:4px">B2B Trading</div>
+          <div class="small-text">Exclusive distribution of premium active lifestyle products into West Asia &amp; GCC. Signed exclusivity — no competitor can carry the same SKUs.</div>
+          <div class="tiny-text" style="margin-top:6px">Gears &amp; Tools · Food &amp; Beverages · Supplements</div>
+        </div>
+        <div class="card-fill" style="flex:1">
+          <div class="label" style="color:var(--red)">Division 2 · T1A</div>
+          <div style="font-size:var(--fs-base);font-weight:700;margin-bottom:4px">B2B &amp; B2C Experiences</div>
+          <div class="small-text">Premium adventure tours and corporate programmes. Small groups, expert-led, high-end accommodation. Where others race on price — T1A competes on access.</div>
+          <div class="tiny-text" style="margin-top:6px">Adventure Tours · Corporate Retreats · Sport Tours</div>
+        </div>
+      </div>
+    </div>
+    <div style="flex:0 0 220px;display:flex;flex-direction:column;gap:10px">
+      <div class="card" style="flex:1">
+        <div class="label" style="color:var(--orange)">Option A — Direct equity</div>
+        <div style="font-size:var(--fs-base);font-weight:700;margin-bottom:6px">VINAD GmbH</div>
+        <div class="small-text">Direct 10% shareholding. Exposure to Vitinor + T1A revenue and EBIT growth. Suited to investors wanting operational exposure.</div>
+      </div>
+      <div class="card" style="flex:1">
+        <div class="label" style="color:var(--blue)">Option B — LP stake</div>
+        <div style="font-size:var(--fs-base);font-weight:700;margin-bottom:6px">Vitality Fund</div>
+        <div class="small-text">Fund holds ~40% of VINAD + boutique hotel Portugal + adventure operator Tanzania. Broader portfolio across 3 active lifestyle assets.</div>
+      </div>
+      <div class="card-fill">
+        <div class="label">Legal entity</div>
+        <div class="small-text">Austrian GmbH · FN 603592 k · ATU79484229<br>Licensed Tour Operator &amp; Travel Agent</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ SLIDE 2 — PROBLEM -->
+<div class="panel" id="s2">
+  <div class="panel-title">The Problem</div>
+  <div class="panel-sub">Two adjacent gaps. The same underserved customer. Nobody building the right solution.</div>
+
+  <div style="background:var(--red);border-radius:var(--r);padding:10px 14px;margin-bottom:12px">
+    <div style="font-size:var(--fs-base);font-weight:700;color:#fff">Great products exist. Premium experiences exist. Neither reaches the right customer.</div>
+  </div>
+
+  <div class="grid-2" style="flex:1 1 0;min-height:0">
+    <div class="card" style="display:flex;flex-direction:column;gap:10px;border-left:3px solid var(--red)">
+      <div>
+        <div class="label" style="color:var(--red)">Gap 1 · Products</div>
+        <div style="font-size:var(--fs-lg);font-weight:800;color:var(--black);margin-bottom:8px">No structured route to market for premium active lifestyle products</div>
+        <div class="body-text">Innovative brands like Snowbike by Brenter® and Risemousse exist — but have no trusted distribution partner to bring them to resorts, retailers, and operators in West Asia and the GCC.</div>
+      </div>
+      <div class="divider"></div>
+      <div class="body-text" style="font-style:italic">The gap is not demand. It is access.</div>
+      <div style="display:flex;flex-direction:column;gap:6px;flex:1;justify-content:flex-end">
+        <div class="card-fill">
+          <div class="small-text"><strong>A ski resort in Armenia</strong> has never heard of a snowbike.</div>
+        </div>
+        <div class="card-fill">
+          <div class="small-text"><strong>A trail shop in Dubai</strong> doesn't know Risemousse exists.</div>
+        </div>
+        <div class="card-fill">
+          <div class="small-text"><strong>No structured route to market</strong> — and no one is building it.</div>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="display:flex;flex-direction:column;gap:10px;border-left:3px solid var(--blue)">
+      <div>
+        <div class="label" style="color:var(--blue)">Gap 2 · Experiences</div>
+        <div style="font-size:var(--fs-lg);font-weight:800;color:var(--black);margin-bottom:8px">Adventure travel is racing to the bottom on quality</div>
+        <div class="body-text">Adventure tourism is a €700B+ global market — but almost all of it competes on price. Shared dorms. Generic itineraries. No curation. No quality control.</div>
+      </div>
+      <div class="divider"></div>
+      <div class="body-text" style="font-style:italic">The first operator to own the premium category wins the segment.</div>
+      <div style="display:flex;flex-direction:column;gap:6px;flex:1;justify-content:flex-end">
+        <div class="card-fill">
+          <div class="small-text"><strong>HNW individuals &amp; corporates</strong> want expert-led, small-group, high-end experiences.</div>
+        </div>
+        <div class="card-fill">
+          <div class="small-text"><strong>Premium segment</strong> is ~15% of global adventure tourism — fastest growing.</div>
+        </div>
+        <div class="card-fill">
+          <div class="small-text"><strong>Nobody is building</strong> this category seriously in West Asia &amp; GCC.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="background:#fff8e1;border:1px solid #ffe082;border-radius:var(--r);padding:9px 14px;margin-top:10px">
+    <span style="font-size:var(--fs-xs);font-weight:700;color:var(--orange);text-transform:uppercase;letter-spacing:.5px;margin-right:8px">Live Example</span>
+    <span class="small-text">Snowbike by Brenter® — ride ski slopes with zero ski training. Austrian brand. VINAD holds exclusive West Asia representation. Signed contract. GCC sand-riding in pipeline.</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ SLIDE 3 — SOLUTION -->
+<div class="panel" id="s3">
+  <div class="panel-title">The Solution</div>
+  <div class="panel-sub">One platform. Two revenue streams. The same high-performance customer. Every deal makes the next one easier.</div>
+
+  <div class="grid-2" style="flex:1 1 0;min-height:0">
+    <div class="card" style="display:flex;flex-direction:column;gap:10px">
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <div class="label" style="color:var(--orange)">Division 1 · Vitinor · B2B Trading</div>
+        <span class="badge badge-orange">~26% margin</span>
+      </div>
+      <div class="body-text">Exclusive distribution of premium active lifestyle products not yet accessible in target markets.</div>
+      <div style="display:flex;flex-direction:column;gap:6px;flex:1;min-height:0">
+        <div class="card-fill">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:3px">
+            <div style="font-size:var(--fs-sm);font-weight:700">Gears &amp; Tools</div>
+            <span class="badge badge-green">Signed</span>
+          </div>
+          <div class="tiny-text">Snowbike by Brenter® (West Asia excl.) · Risemousse (Austria + West Asia excl.) · ~30% margin</div>
+        </div>
+        <div class="card-fill">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:3px">
+            <div style="font-size:var(--fs-sm);font-weight:700">Food &amp; Beverages</div>
+            <span class="badge badge-orange">Pipeline</span>
+          </div>
+          <div class="tiny-text">Premium performance nutrition &amp; functional drinks · Akta (DACH + GCC) · ~20% margin</div>
+        </div>
+        <div class="card-fill">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:3px">
+            <div style="font-size:var(--fs-sm);font-weight:700">Supplements</div>
+            <span class="badge badge-orange">Pipeline</span>
+          </div>
+          <div class="tiny-text">Science-backed · HALAL-certified · The Second Vitamin (DACH + GCC) · ~20% margin</div>
+        </div>
+        <div class="card-fill">
+          <div class="label" style="margin-bottom:2px">2026 → 2029 revenue</div>
+          <div class="tiny-text">€95K → €350K → €1.83M · Target: West Asia + GCC + DACH</div>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div class="card" style="display:flex;flex-direction:column;gap:10px;flex:1">
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <div class="label" style="color:var(--red)">Division 2 · The One Adventure · B2B &amp; B2C</div>
+          <span class="badge badge-red">~53% margin</span>
+        </div>
+        <div class="body-text">Premium adventure tours and corporate programmes. Small groups, expert-led, high-end accommodation.</div>
+        <div style="display:flex;flex-direction:column;gap:5px">
+          <div class="card-fill"><span style="font-size:var(--fs-sm);font-weight:700">Adventure Tours</span> <span class="tiny-text">7-day · max 10 pax · €3,000/pax · 53% margin</span></div>
+          <div class="card-fill"><span style="font-size:var(--fs-sm);font-weight:700">Corporate Programmes</span> <span class="tiny-text">3-day · €3,000/pax · 70% margin · EUNEPA gateway</span></div>
+          <div class="card-fill"><span style="font-size:var(--fs-sm);font-weight:700">Sport Tours</span> <span class="tiny-text">3–14 day · €1,250–€2,250/pax · B2B agency from 2027</span></div>
+        </div>
+      </div>
+      <div class="card" style="flex:0 0 auto">
+        <div class="label" style="margin-bottom:8px">The moat — why this cannot be replicated quickly</div>
+        <div style="display:flex;flex-direction:column;gap:5px">
+          <div style="display:flex;gap:8px;align-items:flex-start">
+            <span class="badge badge-orange" style="flex-shrink:0">Rights</span>
+            <div class="small-text">Signed exclusivity — competitors cannot carry the same products</div>
+          </div>
+          <div style="display:flex;gap:8px;align-items:flex-start">
+            <span class="badge badge-green" style="flex-shrink:0">Licensed</span>
+            <div class="small-text">Austrian GmbH + Reisebüro permit — legal barriers that take 15+ years to build</div>
+          </div>
+          <div style="display:flex;gap:8px;align-items:flex-start">
+            <span class="badge badge-blue" style="flex-shrink:0">Asset-light</span>
+            <div class="small-text">No owned infrastructure — DMC &amp; agency partnerships scale without capital</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ SLIDE 4 — MODEL -->
+<div class="panel" id="s4">
+  <div class="panel-title">The Model</div>
+  <div class="panel-sub">Two divisions. One customer. A network that gets stronger with every deal.</div>
+
+  <div style="display:flex;gap:12px;margin-bottom:12px">
+    <div class="card" style="flex:1">
+      <div class="stripe">
+        <div class="stripe-key"></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;width:60%">
+          <div style="text-align:center;font-size:10px;font-weight:800;color:var(--orange);text-transform:uppercase;letter-spacing:.5px">Vitinor</div>
+          <div style="text-align:center;font-size:10px;font-weight:800;color:var(--red);text-transform:uppercase;letter-spacing:.5px">T1A</div>
+        </div>
+      </div>
+      <div class="stripe">
+        <div class="stripe-key">Revenue type</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;width:60%">
+          <div class="small-text" style="text-align:center">Recurring B2B orders</div>
+          <div class="small-text" style="text-align:center">B2B programmes + B2C tours</div>
+        </div>
+      </div>
+      <div class="stripe">
+        <div class="stripe-key">Gross margin</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;width:60%">
+          <div style="text-align:center;font-weight:700;color:var(--orange)">~26%</div>
+          <div style="text-align:center;font-weight:700;color:var(--red)">~53%</div>
+        </div>
+      </div>
+      <div class="stripe">
+        <div class="stripe-key">Customer</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;width:60%">
+          <div class="small-text" style="text-align:center">B2B retailers &amp; resorts</div>
+          <div class="small-text" style="text-align:center">Athletes &amp; corporates</div>
+        </div>
+      </div>
+      <div class="stripe">
+        <div class="stripe-key">2029 target</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;width:60%">
+          <div style="text-align:center;font-weight:700">€1.83M</div>
+          <div style="text-align:center;font-weight:700">€1.31M</div>
+        </div>
+      </div>
+      <div class="stripe" style="border:none">
+        <div class="stripe-key">What it gives the other</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;width:60%">
+          <div class="tiny-text" style="text-align:center">Brand credibility + product network</div>
+          <div class="tiny-text" style="text-align:center">Live proof + warm buyer relationships</div>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="flex:0 0 220px;display:flex;flex-direction:column;gap:8px">
+      <div class="label">Key metrics</div>
+      <div class="stripe"><span class="stripe-key">Blended margin 2026</span><span class="stripe-val">41%</span></div>
+      <div class="stripe"><span class="stripe-key">4-year revenue</span><span class="stripe-val">€5.78M</span></div>
+      <div class="stripe"><span class="stripe-key">Profitable from</span><span class="stripe-val">2028</span></div>
+      <div class="stripe" style="border:none"><span class="stripe-key">2029 EBIT</span><span class="stripe-val" style="color:var(--green)">€620K</span></div>
+    </div>
+  </div>
+
+  <div class="card" style="flex:1 1 0;min-height:0">
+    <div class="label" style="margin-bottom:12px">The compounding loop — how the two divisions reinforce each other</div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;height:calc(100% - 30px)">
+      <div style="display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center;position:relative">
+        <div class="loop-num" style="background:var(--orange)">01</div>
+        <div style="font-size:var(--fs-sm);font-weight:700">Exclusive rights signed</div>
+        <div class="small-text">Vitinor signs exclusive distribution for a premium product not yet in target markets</div>
+        <div style="position:absolute;right:-12px;top:8px;font-size:18px;color:var(--gray3);z-index:1">→</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center;position:relative">
+        <div class="loop-num" style="background:var(--red)">02</div>
+        <div style="font-size:var(--fs-sm);font-weight:700">T1A field-tests on tour</div>
+        <div class="small-text">Adventure tour participants use and experience the product in real terrain — live proof, not specs</div>
+        <div style="position:absolute;right:-12px;top:8px;font-size:18px;color:var(--gray3);z-index:1">→</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center;position:relative">
+        <div class="loop-num" style="background:var(--blue)">03</div>
+        <div style="font-size:var(--fs-sm);font-weight:700">Clients become buyers</div>
+        <div class="small-text">Tour clients convert to B2B buyers and retail customers — the adventure network is the distribution network</div>
+        <div style="position:absolute;right:-12px;top:8px;font-size:18px;color:var(--gray3);z-index:1">→</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center">
+        <div class="loop-num" style="background:var(--green)">04</div>
+        <div style="font-size:var(--fs-sm);font-weight:700">Network opens next market</div>
+        <div class="small-text">Every new T1A destination opens a Vitinor door — and vice versa. The platform compounds with each deal</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ SLIDE 5 — VITINOR -->
+<div class="panel" id="s5">
+  <div class="panel-title">Vitinor · Trading Division</div>
+  <div class="panel-sub">Exclusive access to products the market doesn't know it needs yet. Signed contracts lock out competitors.</div>
+
+  <div class="grid-3" style="flex:1 1 0;min-height:0">
+    <div class="card" style="display:flex;flex-direction:column;gap:8px">
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <div class="label" style="color:var(--orange)">Gears &amp; Tools</div>
+        <span class="badge badge-orange">~30% margin</span>
+      </div>
+      <div class="small-text">Lead category. Exclusive-rights products competitors cannot carry.</div>
+      <div class="divider"></div>
+      <div class="stripe"><span class="stripe-key">Risemousse</span><span class="badge badge-green">Signed</span></div>
+      <div class="tiny-text" style="padding:0 0 6px">Austria + West Asia exclusivity</div>
+      <div class="stripe"><span class="stripe-key">Snowbike by Brenter®</span><span class="badge badge-green">Signed</span></div>
+      <div class="tiny-text" style="padding:0 0 6px">West Asia exclusivity · GCC sand-riding pipeline</div>
+      <div style="flex:1"></div>
+      <div class="card-fill">
+        <div class="label" style="margin-bottom:2px">Near-term milestone</div>
+        <div class="small-text">Risemousse Austria — next month · 1,000-unit target year 1 · Vienna, Graz, Salzburg MTB &amp; ski resort retailers</div>
+      </div>
+    </div>
+    <div class="card" style="display:flex;flex-direction:column;gap:8px">
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <div class="label" style="color:var(--blue)">Food &amp; Beverages</div>
+        <span class="badge badge-blue">~20% margin</span>
+      </div>
+      <div class="small-text">Recurring B2B orders. Premium performance nutrition and functional drinks.</div>
+      <div class="divider"></div>
+      <div class="stripe"><span class="stripe-key">Akta</span><span class="badge badge-orange">Pipeline</span></div>
+      <div class="tiny-text" style="padding:0 0 6px">DACH + GCC distribution</div>
+      <div class="stripe"><span class="stripe-key">Further brands</span><span class="badge badge-orange">Pipeline</span></div>
+      <div class="tiny-text" style="padding:0 0 6px">Active outreach underway</div>
+      <div style="flex:1"></div>
+      <div class="card-fill">
+        <div class="label" style="margin-bottom:2px">Channel</div>
+        <div class="small-text">Sports retailers · premium gyms · resort F&amp;B outlets across DACH + West Asia + GCC</div>
+      </div>
+    </div>
+    <div class="card" style="display:flex;flex-direction:column;gap:8px">
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <div class="label" style="color:var(--green)">Supplements</div>
+        <span class="badge badge-green">~20% margin</span>
+      </div>
+      <div class="small-text">Science-backed. HALAL-certified where relevant. Performance and recovery focus.</div>
+      <div class="divider"></div>
+      <div class="stripe"><span class="stripe-key">The Second Vitamin</span><span class="badge badge-orange">Pipeline</span></div>
+      <div class="tiny-text" style="padding:0 0 6px">DACH + GCC distribution</div>
+      <div class="stripe"><span class="stripe-key">HALAL-certified candidates</span><span class="badge badge-orange">Pipeline</span></div>
+      <div class="tiny-text" style="padding:0 0 6px">Active outreach underway</div>
+      <div style="flex:1"></div>
+      <div class="card-fill">
+        <div class="label" style="margin-bottom:2px">Why HALAL matters</div>
+        <div class="small-text">GCC market requires HALAL certification — a competitive barrier VINAD builds from day one</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="display:flex;gap:10px;margin-top:10px">
+    <div class="stat-card orange" style="flex:1"><div class="label">2026 Revenue</div><div class="med-num">€95K</div><div class="tiny-text">Gears-led · partial year</div></div>
+    <div class="stat-card orange" style="flex:1"><div class="label">2027 Revenue</div><div class="med-num">€350K</div><div class="tiny-text">F&amp;B + supplements added</div></div>
+    <div class="stat-card orange" style="flex:1"><div class="label">2029 Revenue</div><div class="med-num">€1.83M</div><div class="tiny-text">3 categories · full scale</div></div>
+    <div class="stat-card green" style="flex:1"><div class="label">Signed contracts</div><div class="med-num">2</div><div class="tiny-text">Risemousse · Snowbike</div></div>
+    <div class="stat-card blue" style="flex:1"><div class="label">Target markets</div><div class="med-num">3</div><div class="tiny-text">DACH · West Asia · GCC</div></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ SLIDE 6 — T1A -->
+<div class="panel" id="s6">
+  <div class="panel-title">The One Adventure · Experience Division</div>
+  <div class="panel-sub">Premium adventure. Not for everyone. Exactly for someone.</div>
+
+  <div style="display:flex;gap:12px;flex:1 1 0;min-height:0">
+    <div style="flex:1;display:flex;flex-direction:column;gap:10px">
+      <div class="grid-3" style="flex:none">
+        <div class="card">
+          <div class="label" style="color:var(--red)">Adventure Tours</div>
+          <div style="font-size:var(--fs-md);font-weight:700;margin-bottom:6px">7-day · B2C · Small group</div>
+          <div class="stripe"><span class="stripe-key">Price/pax</span><span class="stripe-val">€3,000</span></div>
+          <div class="stripe"><span class="stripe-key">Group size</span><span class="stripe-val">max 10 pax</span></div>
+          <div class="stripe"><span class="stripe-key">Gross margin</span><span class="stripe-val" style="color:var(--green)">~53%</span></div>
+          <div class="stripe" style="border:none"><span class="stripe-key">2029 revenue</span><span class="stripe-val">€900K</span></div>
+        </div>
+        <div class="card">
+          <div class="label" style="color:var(--orange)">Corporate Programmes</div>
+          <div style="font-size:var(--fs-md);font-weight:700;margin-bottom:6px">3-day · B2B · Leadership</div>
+          <div class="stripe"><span class="stripe-key">Price/pax</span><span class="stripe-val">€3,000</span></div>
+          <div class="stripe"><span class="stripe-key">Group size</span><span class="stripe-val">5–10 pax</span></div>
+          <div class="stripe"><span class="stripe-key">Gross margin</span><span class="stripe-val" style="color:var(--green)">~70%</span></div>
+          <div class="stripe" style="border:none"><span class="stripe-key">2029 revenue</span><span class="stripe-val">€300K</span></div>
+        </div>
+        <div class="card">
+          <div class="label" style="color:var(--blue)">Sport Tours</div>
+          <div style="font-size:var(--fs-md);font-weight:700;margin-bottom:6px">3–14 day · B2C + B2B</div>
+          <div class="stripe"><span class="stripe-key">Price/pax</span><span class="stripe-val">€1,250–2,250</span></div>
+          <div class="stripe"><span class="stripe-key">B2B agency from</span><span class="stripe-val">2027</span></div>
+          <div class="stripe"><span class="stripe-key">B2B mix 2029</span><span class="stripe-val">60%</span></div>
+          <div class="stripe" style="border:none"><span class="stripe-key">Channel</span><span class="stripe-val">Direct + agency</span></div>
+        </div>
+      </div>
+
+      <div class="card" style="flex:1;display:flex;gap:12px">
+        <div style="flex:1">
+          <div class="label" style="margin-bottom:8px">Departure scale</div>
+          <div class="stripe"><span class="stripe-key">2026</span><span class="stripe-val">4 departures</span></div>
+          <div class="stripe"><span class="stripe-key">2027</span><span class="stripe-val">31 departures</span></div>
+          <div class="stripe"><span class="stripe-key">2028</span><span class="stripe-val">70 departures</span></div>
+          <div class="stripe" style="border:none"><span class="stripe-key">2029</span><span class="stripe-val" style="color:var(--green)">120 departures · 470 pax</span></div>
+        </div>
+        <div class="divider" style="width:1px;height:auto;margin:0"></div>
+        <div style="flex:1">
+          <div class="label" style="margin-bottom:8px">Where we are now</div>
+          <div class="stripe"><span class="stripe-key">Tours delivered Portugal</span><span class="badge badge-green">Validated</span></div>
+          <div class="stripe"><span class="stripe-key">Armenia tour 2026</span><span class="badge badge-green">Confirmed</span></div>
+          <div class="stripe"><span class="stripe-key">Corporate programme 2026</span><span class="badge badge-green">Confirmed</span></div>
+          <div class="stripe" style="border:none"><span class="stripe-key">EUNEPA gateway</span><span class="badge badge-blue">Active</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div style="flex:0 0 200px;display:flex;flex-direction:column;gap:10px">
+      <div class="card" style="flex:1">
+        <div class="label" style="margin-bottom:8px">T1A summary</div>
+        <div class="stripe"><span class="stripe-key">2029 revenue</span><span class="stripe-val" style="color:var(--red)">€1.31M</span></div>
+        <div class="stripe"><span class="stripe-key">Blended margin</span><span class="stripe-val" style="color:var(--green)">~53%</span></div>
+        <div class="stripe"><span class="stripe-key">4-yr T1A revenue</span><span class="stripe-val">€2.63M</span></div>
+        <div class="stripe" style="border:none"><span class="stripe-key">2029 B2B mix</span><span class="stripe-val">60%</span></div>
+      </div>
+      <div class="card" style="flex:1">
+        <div class="label" style="margin-bottom:8px">Signed DMC partners</div>
+        <div class="stripe"><span>🇦🇲 Armenia</span><span class="badge badge-green">Signed</span></div>
+        <div class="stripe"><span>🇬🇪 Georgia</span><span class="badge badge-green">Signed</span></div>
+        <div class="stripe" style="border:none"><span>🇮🇩 Indonesia</span><span class="badge badge-green">Signed</span></div>
+        <div class="divider"></div>
+        <div class="tiny-text" style="color:var(--orange);font-weight:700;margin-bottom:4px">Pipeline</div>
+        <div class="tiny-text">🇺🇬 Uganda · 🇪🇨 Ecuador · 🇯🇵 Japan · 🇵🇹 Portugal</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ SLIDE 7 — MARKET -->
+<div class="panel" id="s7">
+  <div class="panel-title">Market Opportunity</div>
+  <div class="panel-sub">Two large markets. One underserved premium layer. VINAD targets the slice nobody owns.</div>
+
+  <div class="grid-2" style="flex:1 1 0;min-height:0">
+    <div class="card" style="display:flex;flex-direction:column;gap:8px">
+      <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:2px">
+        <div class="big-num" style="color:var(--orange)">€18B+</div>
+        <div>
+          <div style="font-size:var(--fs-sm);font-weight:700">European Active Lifestyle Market</div>
+          <div class="label" style="color:var(--orange)">Vitinor · Gear &amp; Nutrition</div>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="market-stat"><div class="market-k" style="color:var(--orange)">~300+</div><div class="market-v">Ski resorts in West Asia &amp; Caucasus (Armenia, Georgia, Iran, Turkey)</div></div>
+      <div class="market-stat"><div class="market-k" style="color:var(--orange)">~500+</div><div class="market-v">MTB &amp; adventure gear shops across West Asia &amp; Gulf</div></div>
+      <div class="market-stat"><div class="market-k" style="color:var(--orange)">€800–1,200</div><div class="market-v">Average gear spend per active consumer per year</div></div>
+      <div class="market-stat"><div class="market-k" style="color:var(--orange)">~12% CAGR</div><div class="market-v">Premium active lifestyle segment growth rate</div></div>
+      <div class="market-stat" style="border:none"><div class="market-k" style="color:var(--green);font-size:var(--fs-sm)">EXCLUSIVE</div><div class="market-v">VINAD holds signed exclusive rights — no competitor can carry the same SKUs in territory</div></div>
+    </div>
+    <div class="card" style="display:flex;flex-direction:column;gap:8px">
+      <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:2px">
+        <div class="big-num" style="color:var(--red)">€700B+</div>
+        <div>
+          <div style="font-size:var(--fs-sm);font-weight:700">Global Adventure Tourism Market</div>
+          <div class="label" style="color:var(--red)">T1A · Premium Experiences</div>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="market-stat"><div class="market-k" style="color:var(--red)">~15%</div><div class="market-v">Premium segment share — fastest-growing, highest-margin tier</div></div>
+      <div class="market-stat"><div class="market-k" style="color:var(--red)">€2,500–5,000</div><div class="market-v">Average spend per pax on a premium adventure tour</div></div>
+      <div class="market-stat"><div class="market-k" style="color:var(--red)">€500B+</div><div class="market-v">Global corporate retreat &amp; leadership programme market · MENA growing</div></div>
+      <div class="market-stat"><div class="market-k" style="color:var(--red)">470 pax</div><div class="market-v">T1A 2029 participant target — a fraction of the addressable market</div></div>
+      <div class="market-stat" style="border:none"><div class="market-k" style="color:var(--green);font-size:var(--fs-sm)">PREMIUM</div><div class="market-v">VINAD competes only in premium — no mass market exposure, higher margins &amp; loyalty</div></div>
+    </div>
+  </div>
+
+  <div style="display:flex;gap:10px;margin-top:10px">
+    <div class="card-fill" style="flex:1;padding:10px 12px">
+      <div class="label" style="color:var(--orange);margin-bottom:3px">① Premium over volume</div>
+      <div class="small-text">Active consumers trading up. Mass market brands losing share to curated alternatives.</div>
+    </div>
+    <div class="card-fill" style="flex:1;padding:10px 12px">
+      <div class="label" style="color:var(--red);margin-bottom:3px">② Corporate wellness demand</div>
+      <div class="small-text">Companies investing in performance culture. Adventure retreats replacing conference rooms.</div>
+    </div>
+    <div class="card-fill" style="flex:1;padding:10px 12px">
+      <div class="label" style="color:var(--blue);margin-bottom:3px">③ GCC &amp; West Asia appetite</div>
+      <div class="small-text">Growing HNW active consumer base — European-quality products and experiences sought.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ SLIDE 8 — FINANCIALS -->
+<div class="panel" id="s8">
+  <div class="panel-title">Financials · P&amp;L Summary</div>
+  <div class="panel-sub">Loss-making by design in year 1–2. Profitable and scaling from year 3. No further raise required after this round.</div>
+
+  <div style="display:flex;gap:12px;flex:1 1 0;min-height:0">
+    <div style="flex:1;display:flex;flex-direction:column;gap:10px">
+      <div class="card" style="overflow:auto">
+        <table class="data-table">
+          <thead>
+            <tr><th></th><th>2026</th><th>2027</th><th>2028</th><th>2029</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Vitinor — Trading</td><td>€95K</td><td>€350K</td><td>€875K</td><td>€1.83M</td></tr>
+            <tr><td>The One Adventure</td><td>€90K</td><td>€414K</td><td>€820K</td><td>€1.31M</td></tr>
+            <tr class="total-row"><td>Total Revenue</td><td>€185K</td><td>€764K</td><td>€1.70M</td><td>€3.13M</td></tr>
+            <tr><td>Gross Profit</td><td>€77K</td><td>€314K</td><td>€659K</td><td>€1.16M</td></tr>
+            <tr><td>Gross Margin %</td><td>41.6%</td><td>41.1%</td><td>38.9%</td><td>37.1%</td></tr>
+            <tr><td>Operating costs</td><td class="neg">−€106K</td><td class="neg">−€323K</td><td class="neg">−€428K</td><td class="neg">−€543K</td></tr>
+            <tr class="ebit-row"><td>EBIT</td><td class="neg">−€28.8K</td><td class="neg">−€8.6K</td><td class="pos">+€231K</td><td class="pos">+€620K</td></tr>
+            <tr><td>EBIT Margin %</td><td class="neg">−15.6%</td><td class="neg">−1.1%</td><td class="pos">+13.6%</td><td class="pos">+19.8%</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card" style="flex:1;display:flex;flex-direction:column;gap:6px">
+        <div class="label" style="margin-bottom:2px">Revenue by year (€K) — stacked bars</div>
+        <div class="bar-wrap">
+          <div class="bar-row"><div class="bar-year">2026</div><div class="bar-track"><div class="bar-seg" style="width:3%;background:var(--orange)">95</div><div class="bar-seg" style="width:3%;background:var(--red)">90</div></div><div class="bar-total">€185K</div></div>
+          <div class="bar-row"><div class="bar-year">2027</div><div class="bar-track"><div class="bar-seg" style="width:11%;background:var(--orange)">350</div><div class="bar-seg" style="width:13%;background:var(--red)">414</div></div><div class="bar-total">€764K</div></div>
+          <div class="bar-row"><div class="bar-year">2028</div><div class="bar-track"><div class="bar-seg" style="width:28%;background:var(--orange)">875</div><div class="bar-seg" style="width:26%;background:var(--red)">820</div></div><div class="bar-total">€1.70M</div></div>
+          <div class="bar-row"><div class="bar-year">2029</div><div class="bar-track"><div class="bar-seg" style="width:58%;background:var(--orange)">1,830</div><div class="bar-seg" style="width:42%;background:var(--red)">1,310</div></div><div class="bar-total">€3.13M</div></div>
+        </div>
+        <div style="display:flex;gap:14px;margin-top:4px">
+          <div style="display:flex;align-items:center;gap:5px"><div style="width:10px;height:10px;background:var(--orange);border-radius:2px"></div><div class="tiny-text">Vitinor</div></div>
+          <div style="display:flex;align-items:center;gap:5px"><div style="width:10px;height:10px;background:var(--red);border-radius:2px"></div><div class="tiny-text">T1A</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div style="flex:0 0 200px;display:flex;flex-direction:column;gap:10px">
+      <div class="stat-card green"><div class="label">4-year revenue</div><div class="med-num">€5.78M</div><div class="tiny-text">Conservative base case</div></div>
+      <div class="stat-card green"><div class="label">4-year gross profit</div><div class="med-num">€2.21M</div><div class="tiny-text">Blended ~38% margin</div></div>
+      <div class="stat-card green"><div class="label">Profitable from</div><div class="med-num">2028</div><div class="tiny-text">EBIT positive year 3</div></div>
+      <div class="stat-card green"><div class="label">2029 closing cash</div><div class="med-num">€888K</div><div class="tiny-text">No further raise required</div></div>
+      <div class="card" style="flex:1;display:flex;flex-direction:column;gap:4px">
+        <div class="label" style="margin-bottom:4px">Model milestones</div>
+        <div class="stripe"><span class="tiny-text">2026</span><span class="tiny-text" style="text-align:right">Risemousse launch + Armenia tour</span></div>
+        <div class="stripe"><span class="tiny-text">2027</span><span class="tiny-text" style="text-align:right">Full portfolio · 31 departures</span></div>
+        <div class="stripe" style="border:none"><span class="tiny-text">2028</span><span class="tiny-text" style="color:var(--green);text-align:right">EBIT positive · self-funding</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ SLIDE 9 — THE ASK -->
+<div class="panel" id="s9">
+  <div class="panel-title">The Ask &amp; Valuation</div>
+  <div class="panel-sub">€100K for 10%. Entry at a deliberate discount to what the model already justifies.</div>
+
+  <div style="display:flex;gap:10px;margin-bottom:12px">
+    <div class="stat-card red" style="flex:1"><div class="label">Investment</div><div class="med-num">€100,000</div></div>
+    <div class="stat-card orange" style="flex:1"><div class="label">Equity stake</div><div class="med-num">10%</div></div>
+    <div class="stat-card blue" style="flex:1"><div class="label">Implied valuation</div><div class="med-num">€1M pre-money</div></div>
+    <div class="stat-card green" style="flex:1"><div class="label">Conservative return</div><div class="med-num">3.72×</div><div class="tiny-text">€372K on €100K</div></div>
+  </div>
+
+  <div style="flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:10px">
+    <div>
+      <div class="val-row">
+        <div class="val-label"><div style="font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--blue);margin-bottom:2px">Conservative PV(EBIT)</div><div class="tiny-text">Floor value — what the model earns in today's money</div></div>
+        <div class="val-value" style="color:var(--blue)">€563K</div>
+        <div class="val-note">Discounted earnings 2026–2029 at 10% WACC. No terminal value included. Does not include Reisebüro permit, signed contracts, or Vitality Fund portfolio value.</div>
+      </div>
+      <div class="val-row">
+        <div class="val-label"><div style="font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--orange);margin-bottom:2px">Exit at 6× EBIT multiple</div><div class="tiny-text">Conservative exit — industry standard multiple</div></div>
+        <div class="val-value" style="color:var(--orange)">€3.72M+</div>
+        <div class="val-note">6× applied to 2029 EBIT of €620K. Industry-standard for comparable operators. Plus Reisebüro permit value, signed contracts, and Vitality Fund portfolio synergies — none of which are included in this figure.</div>
+      </div>
+      <div class="val-row" style="border:1.5px solid var(--red)">
+        <div class="val-label" style="background:#fdf4f4"><div style="font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--red);margin-bottom:2px">Entry valuation offered</div><div class="tiny-text">Deliberate discount to reward early conviction</div></div>
+        <div class="val-value" style="color:var(--red)">€1M</div>
+        <div class="val-note">You enter above the conservative PV but well below the conservative exit. The gap is the investor's return: <strong>your 10% = €372K at exit on a €100K investment.</strong></div>
+      </div>
+    </div>
+
+    <div class="highlight-box">
+      <div style="font-size:var(--fs-xs);font-weight:700;letter-spacing:.8px;color:var(--orange);text-transform:uppercase;margin-bottom:5px">In plain terms</div>
+      <div style="font-size:var(--fs-base);color:#fff;line-height:1.6">You invest €100K for 10% at a €1M implied valuation. At a standard 6× EBIT exit on 2029 earnings of €620K, the business is worth <strong style="color:var(--orange)">€3.72M</strong>. Your 10% = <strong style="color:var(--orange)">€372K</strong> — a <strong style="color:var(--green)">3.72× return</strong> — without terminal value, GCC upside, or Vitality Fund synergies.</div>
+    </div>
+
+    <div class="card" style="flex:0 0 auto">
+      <div class="label" style="margin-bottom:8px">Use of funds — €100K</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">
+        <div class="card-fill"><div class="label" style="color:var(--red)">① Bridge operating gap</div><div class="small-text">Cover losses 2026–2027 until self-funding mid-2027</div></div>
+        <div class="card-fill"><div class="label" style="color:var(--orange)">② Inventory &amp; launch</div><div class="small-text">Risemousse Austria stock · Snowbike West Asia first orders</div></div>
+        <div class="card-fill"><div class="label" style="color:var(--green)">③ Sales &amp; marketing</div><div class="small-text">Armenia tour delivery · Corporate programme execution</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ SLIDE 10 — TRACTION -->
+<div class="panel" id="s10">
+  <div class="panel-title">Traction &amp; Pipeline</div>
+  <div class="panel-sub">More is already built than the financials alone suggest. Not starting from zero.</div>
+
+  <div style="display:flex;gap:10px;margin-bottom:12px">
+    <div class="stat-card green" style="flex:1"><div class="label">Signed contracts</div><div class="med-num">5</div><div class="tiny-text">2 distribution · 3 DMC operators</div></div>
+    <div class="stat-card blue" style="flex:1"><div class="label">Countries w/ signed DMCs</div><div class="med-num">3</div><div class="tiny-text">Armenia · Georgia · Indonesia</div></div>
+    <div class="stat-card orange" style="flex:1"><div class="label">Tours delivered</div><div class="med-num">2</div><div class="tiny-text">Portugal · concept validated</div></div>
+    <div class="stat-card red" style="flex:1"><div class="label">External capital to date</div><div class="med-num">€0</div><div class="tiny-text">Bootstrapped to this point</div></div>
+  </div>
+
+  <div class="grid-2" style="flex:1 1 0;min-height:0">
+    <div class="card" style="display:flex;flex-direction:column;gap:5px;overflow:auto">
+      <div class="label" style="color:var(--green);margin-bottom:4px">Signed &amp; operational today</div>
+      <div class="stripe"><span class="small-text">Austrian GmbH registered &amp; trading</span><span class="badge badge-green">Active</span></div>
+      <div class="stripe"><span class="small-text">Reisebüro permit — licensed Tour Operator</span><span class="badge badge-green">Active</span></div>
+      <div class="stripe"><span class="small-text">Insolvency insurance + advertising clearance</span><span class="badge badge-green">Active</span></div>
+      <div class="stripe"><span class="small-text">Risemousse — excl. distribution AT + West Asia</span><span class="badge badge-green">Signed</span></div>
+      <div class="stripe"><span class="small-text">Snowbike — exclusive distribution West Asia</span><span class="badge badge-green">Signed</span></div>
+      <div class="stripe"><span class="small-text">2 adventure tours delivered — Portugal</span><span class="badge badge-green">Validated</span></div>
+      <div class="stripe"><span class="small-text">Armenia tour — 2026</span><span class="badge badge-green">Confirmed</span></div>
+      <div class="stripe"><span class="small-text">Corporate programme 2026 (EUNEPA)</span><span class="badge badge-green">Confirmed</span></div>
+      <div class="stripe" style="border:none"><span class="small-text">Website · CRM · booking system</span><span class="badge badge-blue">Live</span></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div class="card" style="flex:1;overflow:auto">
+        <div class="label" style="color:var(--orange);margin-bottom:6px">DMC partner pipeline</div>
+        <div class="stripe"><span>🇦🇲 Armenia</span><span class="badge badge-green">Signed · 2026</span></div>
+        <div class="stripe"><span>🇬🇪 Georgia</span><span class="badge badge-green">Signed · 2026</span></div>
+        <div class="stripe"><span>🇮🇩 Indonesia</span><span class="badge badge-green">Signed · 2027</span></div>
+        <div class="stripe"><span>🇵🇹 Portugal</span><span class="badge badge-orange">Formalising</span></div>
+        <div class="stripe" style="border:none"><span class="small-text">🇺🇬 Uganda · 🇪🇨 Ecuador · 🇯🇵 Japan</span><span class="badge badge-orange">Pipeline</span></div>
+      </div>
+      <div style="background:#fff8e1;border:1px solid #ffe082;border-radius:var(--r-lg);padding:12px 14px;flex:0 0 auto">
+        <div class="label" style="color:var(--orange);margin-bottom:8px">Next 90 days — what happens with the raise</div>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <div style="display:flex;gap:8px;align-items:flex-start"><span style="background:var(--orange);color:#fff;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;flex-shrink:0">1</span><div class="small-text"><strong>Risemousse Austria launch</strong> — 1,000-unit target · Vienna, Graz, Salzburg MTB shops &amp; ski resort retailers</div></div>
+          <div style="display:flex;gap:8px;align-items:flex-start"><span style="background:var(--red);color:#fff;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;flex-shrink:0">2</span><div class="small-text"><strong>Armenia tour delivery</strong> — First commercial T1A departure · revenue generating</div></div>
+          <div style="display:flex;gap:8px;align-items:flex-start"><span style="background:var(--green);color:#fff;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;flex-shrink:0">3</span><div class="small-text"><strong>Corporate programme</strong> — EUNEPA-gated first retreat · repeat model validated</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ SLIDE 11 — TEAM -->
+<div class="panel" id="s11">
+  <div class="panel-title">The Team</div>
+  <div class="panel-sub">Lean. Licensed. The right mix of corporate discipline, field experience, and industry credentials.</div>
+
+  <div class="grid-2" style="flex:1 1 0;min-height:0">
+    <div class="team-card">
+      <div class="team-header">
+        <div class="avatar" style="background:var(--red)">SS</div>
+        <div>
+          <div style="font-size:var(--fs-base);font-weight:700">Shahram Sadeghi</div>
+          <div style="font-size:var(--fs-xs);color:var(--red);font-weight:600">Managing Director · Strategy &amp; Investor Relations</div>
+        </div>
+      </div>
+      <div class="small-text">Corporate, strategy, and startup build-up background. Leads product design, supplier relationships, sales, operations, and investor relations. The commercial and strategic engine of VINAD.</div>
+      <div class="tiny-text" style="color:var(--gray3)">Corporate strategy · Startup build-up · Investor relations · Sales</div>
+    </div>
+    <div class="team-card">
+      <div class="team-header">
+        <div class="avatar" style="background:var(--orange)">MS</div>
+        <div>
+          <div style="font-size:var(--fs-base);font-weight:700">Mahdi Soltanmohammad</div>
+          <div style="font-size:var(--fs-xs);color:var(--orange);font-weight:600">Operations · Tour &amp; Expedition Management</div>
+        </div>
+      </div>
+      <div class="small-text">Adventure and sport background. Manages tour operations coordination, logistics, DMC liaison, and on-ground expedition support. Has been in the field on every tour to date.</div>
+      <div class="tiny-text" style="color:var(--gray3)">Adventure operations · Sport background · DMC management · Logistics</div>
+    </div>
+    <div class="team-card">
+      <div class="team-header">
+        <div class="avatar" style="background:var(--green)">IH</div>
+        <div>
+          <div style="font-size:var(--fs-base);font-weight:700">Isabella Herner</div>
+          <div style="font-size:var(--fs-xs);color:var(--green);font-weight:600">Operations Liaison · Retail &amp; Corporate</div>
+        </div>
+      </div>
+      <div class="small-text">Austrian retail and corporate experience. Coordinates between brand partners, retail channels, corporate clients, and the delivery team — ensuring the pipeline runs without founder dependency.</div>
+      <div class="tiny-text" style="color:var(--gray3)">Austrian retail · Corporate relations · Partner coordination</div>
+    </div>
+    <div class="team-card">
+      <div class="team-header">
+        <div class="avatar" style="background:var(--blue)">MK</div>
+        <div>
+          <div style="font-size:var(--fs-base);font-weight:700">Monika Kammer</div>
+          <div style="font-size:var(--fs-xs);color:var(--blue);font-weight:600">Geschäftsführerin · Licensed Travel Industry</div>
+        </div>
+      </div>
+      <div class="small-text">15+ years in the Austrian travel industry. Holds the Reisebüro permit that legally authorises VINAD to operate as a licensed Tour Operator and Travel Agent — a credential that cannot be fast-tracked.</div>
+      <div class="tiny-text" style="color:var(--gray3)">15+ yrs travel industry · Reisebüro permit holder · Austrian regulatory</div>
+    </div>
+  </div>
+
+  <div style="display:flex;gap:10px;margin-top:10px">
+    <div class="card" style="flex:1;display:flex;align-items:center;gap:12px;padding:10px 14px">
+      <div class="avatar" style="background:var(--onyx);width:32px;height:32px;font-size:11px">MM</div>
+      <div>
+        <div style="font-size:var(--fs-sm);font-weight:700">Advisory · Matthias Mäke-Kyle</div>
+        <div class="tiny-text">30+ years marketing · Consumer &amp; active lifestyle brands · Adventurer himself</div>
+      </div>
+    </div>
+    <div class="card" style="flex:1;display:flex;align-items:center;gap:12px;padding:10px 14px">
+      <div class="avatar" style="background:var(--black);width:32px;height:32px;font-size:11px">VF</div>
+      <div>
+        <div style="font-size:var(--fs-sm);font-weight:700">Backed by · Vitality Fund — West Asia Investment Partners GmbH</div>
+        <div class="tiny-text">Major shareholder · Also holds boutique hotel Portugal + adventure operator Tanzania · wa-ip.com</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ SLIDE 12 — WHY NOW -->
+<div class="panel" id="s12">
+  <div class="panel-title">Why Now · Why Us</div>
+  <div class="panel-sub">The window is open. The platform is built. This raise accelerates — not enables.</div>
+
+  <div class="grid-2" style="flex:1 1 0;min-height:0">
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div style="background:var(--green);border-radius:var(--r);padding:8px 12px;font-size:var(--fs-xs);font-weight:800;color:#fff;letter-spacing:.8px;text-transform:uppercase">Why Now</div>
+      <div class="card-accent" style="border-left-color:var(--green)">
+        <div style="font-size:var(--fs-sm);font-weight:700;margin-bottom:3px">Premium active lifestyle is accelerating</div>
+        <div class="small-text">Consumers and corporates are trading up. The window for a curated, premium alternative is now — not in three years.</div>
+      </div>
+      <div class="card-accent" style="border-left-color:var(--green)">
+        <div style="font-size:var(--fs-sm);font-weight:700;margin-bottom:3px">Exclusive rights are a first-mover advantage</div>
+        <div class="small-text">Risemousse and Snowbike exclusivity is held now. These windows close as brand awareness grows. Late entry means starting from zero.</div>
+      </div>
+      <div class="card-accent" style="border-left-color:var(--green)">
+        <div style="font-size:var(--fs-sm);font-weight:700;margin-bottom:3px">Risemousse Austria sales starting next month</div>
+        <div class="small-text">Capital deployed now participates in the upside from day one. First SKU launching into Vienna, Graz, and Salzburg retailers imminently.</div>
+      </div>
+      <div class="card-accent" style="border-left-color:var(--green)">
+        <div style="font-size:var(--fs-sm);font-weight:700;margin-bottom:3px">GCC network is a compounding asset</div>
+        <div class="small-text">West Asia relationships built now compound over time. Every year of delay is compound growth handed to a future competitor.</div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div style="background:var(--red);border-radius:var(--r);padding:8px 12px;font-size:var(--fs-xs);font-weight:800;color:#fff;letter-spacing:.8px;text-transform:uppercase">Why Us</div>
+      <div class="card-accent" style="border-left-color:var(--red)">
+        <div style="font-size:var(--fs-sm);font-weight:700;margin-bottom:3px">Only licensed Tour Operator &amp; Travel Agent in this niche</div>
+        <div class="small-text">Austrian Reisebüro permit held. 15 years of travel industry experience on the team. Legal barriers a new entrant cannot fast-track.</div>
+      </div>
+      <div class="card-accent" style="border-left-color:var(--red)">
+        <div style="font-size:var(--fs-sm);font-weight:700;margin-bottom:3px">Signed before selling</div>
+        <div class="small-text">Two exclusive distribution contracts. Three DMC operator agreements. We pitch with signed paper — not projections based on agreements we hope to sign.</div>
+      </div>
+      <div class="card-accent" style="border-left-color:var(--red)">
+        <div style="font-size:var(--fs-sm);font-weight:700;margin-bottom:3px">The team has been in the field</div>
+        <div class="small-text">Two adventure tours delivered in Portugal. The model is not theoretical. Costs are known. Margins are proven. The system works.</div>
+      </div>
+      <div class="card-accent" style="border-left-color:var(--red)">
+        <div style="font-size:var(--fs-sm);font-weight:700;margin-bottom:3px">Backed by an active portfolio fund</div>
+        <div class="small-text">Vitality Fund holds VINAD alongside a boutique hotel in Portugal and an adventure operator in Tanzania — a live, multi-asset portfolio.</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="background:var(--black);border-radius:var(--r-lg);padding:12px 18px;margin-top:10px">
+    <div style="font-size:var(--fs-xs);font-weight:700;letter-spacing:.8px;color:var(--orange);text-transform:uppercase;margin-bottom:5px">What you are joining at this stage</div>
+    <div style="display:flex;gap:16px">
+      <div style="flex:1"><div style="font-size:var(--fs-sm);font-weight:700;color:#fff">Pre-revenue entry</div><div class="tiny-text" style="color:var(--gray3)">First commercial sales imminent. This is the lowest valuation this business will ever carry.</div></div>
+      <div style="flex:1"><div style="font-size:var(--fs-sm);font-weight:700;color:#fff">Post-foundation</div><div class="tiny-text" style="color:var(--gray3)">Legal structure, licences, contracts, and operations are done. The hard work is already behind us.</div></div>
+      <div style="flex:1"><div style="font-size:var(--fs-sm);font-weight:700;color:var(--orange)">€100K for 10% · 3.72× conservative return</div><div class="tiny-text" style="color:var(--gray3)">The ask is small. The upside is not.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ SLIDE 13 — CONTACT -->
+<div class="panel" id="s13">
+  <div class="panel-title">Contact &amp; Legal</div>
+  <div class="panel-sub">To discuss the investment opportunity, request additional materials, or schedule a call.</div>
+
+  <div class="grid-2" style="flex:1 1 0;min-height:0">
+    <div class="card" style="display:flex;flex-direction:column;gap:2px">
+      <div class="label" style="margin-bottom:8px">Get in touch</div>
+      <div class="contact-item">
+        <div class="contact-icon" style="background:#fdf4f4;color:var(--red)">✉</div>
+        <div><div class="contact-label">Managing Director</div><div class="contact-val">Shahram Sadeghi</div><div class="small-text" style="color:var(--blue)">Shahram@theoneadventure.com</div></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon" style="background:#f0f6fc;color:var(--blue)">🌐</div>
+        <div><div class="contact-label">Website</div><div class="contact-val">www.theoneadventure.com</div></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon" style="background:#fff8e1;color:var(--orange)">🏦</div>
+        <div><div class="contact-label">Fund</div><div class="contact-val">Vitality Fund · West Asia Investment Partners GmbH</div><div class="small-text" style="color:var(--blue)">wa-ip.com</div></div>
+      </div>
+      <div class="contact-item" style="border:none">
+        <div class="contact-icon" style="background:var(--gray1);color:var(--onyx)">📍</div>
+        <div><div class="contact-label">Address</div><div class="contact-val">Wiedner Hauptstraße 142/1/5, 1050 Vienna, Austria</div></div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div class="card" style="flex:1">
+        <div class="label" style="margin-bottom:8px">Legal entity</div>
+        <div class="stripe"><span class="stripe-key">Company</span><span class="stripe-val">Vital Ingredients &amp; Adventures GmbH</span></div>
+        <div class="stripe"><span class="stripe-key">Register</span><span class="stripe-val">FN 603592 k · Handelsgericht Wien</span></div>
+        <div class="stripe"><span class="stripe-key">UID / VAT</span><span class="stripe-val">ATU79484229</span></div>
+        <div class="stripe"><span class="stripe-key">Licence</span><span class="stripe-val">Licensed Tour Operator &amp; Travel Agent · Austria</span></div>
+        <div class="stripe" style="border:none"><span class="stripe-key">Backed by</span><span class="stripe-val">Vitality Fund · West Asia Investment Partners GmbH</span></div>
+      </div>
+      <div style="background:var(--gray1);border-radius:var(--r-lg);padding:12px 14px">
+        <div class="label" style="margin-bottom:6px">Investment summary</div>
+        <div class="stripe"><span class="stripe-key">Raise</span><span class="stripe-val" style="color:var(--red)">€100,000</span></div>
+        <div class="stripe"><span class="stripe-key">Equity</span><span class="stripe-val">10%</span></div>
+        <div class="stripe"><span class="stripe-key">Pre-money valuation</span><span class="stripe-val">€1,000,000</span></div>
+        <div class="stripe"><span class="stripe-key">Conservative exit (6× EBIT 2029)</span><span class="stripe-val" style="color:var(--green)">€3.72M</span></div>
+        <div class="stripe" style="border:none"><span class="stripe-key">Your 10% at exit</span><span class="stripe-val" style="color:var(--green)">€372K · 3.72×</span></div>
+      </div>
+      <div class="tiny-text" style="color:var(--gray3);line-height:1.6;padding:0 4px">This presentation is for informational purposes only and does not constitute a financial prospectus or regulated investment offer. The 6× exit multiple is based on comparable industry transactions and is not a guarantee of returns. All financial projections are management estimates based on conservative benchmarks. Vital Ingredients &amp; Adventures GmbH — Confidential — May 2026.</div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<script>
+const tabs = document.querySelectorAll('.tab-btn');
+const panels = document.querySelectorAll('.panel');
+tabs.forEach(btn => {
+  btn.addEventListener('click', () => {
+    tabs.forEach(t => t.classList.remove('active'));
+    panels.forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.tab).classList.add('active');
+    btn.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
+  });
+});
+</script>
+</body>
+</html>
